@@ -10,8 +10,8 @@ import (
 func main() {
 	deliveryChan := make(chan kafka.Event)
 	producer := NewKafkaProducer()
-	publish("messagem", "teste", producer, nil, deliveryChan)
-	go DeliveryReport(deliveryChan) // async
+	publish("transferiu", "teste", producer, []byte("transferecia2"), deliveryChan)
+	DeliveryReport(deliveryChan) // async
 
 	// e := <-deliveryChan
 	// msg := e.(*kafka.Message)
@@ -21,8 +21,6 @@ func main() {
 	// 	fmt.Println("Mensagem enviada:", msg.TopicPartition)
 	// }
 
-	fmt.Println("Wallison")
-	producer.Flush(1000)
 }
 
 func NewKafkaProducer() *kafka.Producer {
